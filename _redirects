@@ -1,3 +1,6 @@
 /tiktok  /?utm_source=tiktok&utm_medium=bio  302
 /ig      /?utm_source=instagram&utm_medium=bio  302
 /li      /?utm_source=linkedin&utm_medium=post  302
+
+# Guest sign-in links sent by text. Never remove: links already sent depend on it.
+/s/*  https://api-proxy.thebutlr.com/s/:splat  302
