@@ -132,6 +132,11 @@
     if (path === "/cms/profile") return staff;
     if (path === "/cms/hotels" || path === "/hotels") return { data: [hotel], total: 1 };
     if (path === "/cms/dashboard/summary") return dash();
+    if (path === "/cms/dashboard/recommendations") return { groups: {
+      earn: [{ key: "earn.late", group: "earn", pattern: "late_checkout", action: "create_extra", number: { value: 38, kind: "percent" }, sentence: "of stays ask for a late check-out", scope: { label: "Eastbrook", hotel_id: UUID, room_id: null }, stays: 17, total_stays: 46 },
+        { key: "earn.breakfast", group: "earn", pattern: "breakfast", action: "create_extra", number: { value: 26, kind: "percent" }, sentence: "of stays ask about breakfast", scope: { label: "Eastbrook", hotel_id: UUID, room_id: null }, stays: 12, total_stays: 46 }],
+      save: [], fix: [{ key: "fix.shower", group: "fix", pattern: "repeat_fault", action: "create_maintenance_task", subject: "Shower not draining", number: { value: 2, kind: "count" }, sentence: "stays reported the shower in 60 days", scope: { label: "Eastbrook, Suite 7", hotel_id: UUID, room_id: 7 }, stays: 2, total_stays: 46 }] }, results: [] };
+    if (path === "/cms/dashboard/recommendations/mutes") return { data: [{ pattern: "late_checkout", group: "earn", label: "Guests asking for late check-out", muted: false }, { pattern: "breakfast", group: "earn", label: "Guests asking for breakfast", muted: false }] };
     if (path === "/cms/recent-notifications") return { recent_notifications: [] };
     if (path === "/rooms") return { data: [2, 4, 7, 9, 11].map(function (n) { return { id: n, room_name: "Suite " + n }; }) };
     if (path === "/service-requests/counts") return counts();
