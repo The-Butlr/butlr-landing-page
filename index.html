@@ -528,6 +528,10 @@
 
   [data-mstep]{display:none;}
   [data-mstep].active{display:block;}
+  /* after applying: "we've got it" when the lead saved, the email route only when it didn't */
+  .sent-by-email{display:none;}
+  .email-needed .sent-by-email{display:block;}
+  .email-needed .sent-ok{display:none;}
 </style>
 </head>
 <body>
@@ -1041,42 +1045,63 @@
     </div>
 
     <div data-mstep="success-apply">
-      <span class="result-badge badge-good">● Application ready</span>
-      <h2 class="r-title">One step left: send the email.</h2>
-      <p class="r-body">We've opened your email app with everything filled in. Just hit send. If nothing opened, copy the details below into an email to <strong>hello@thebutlr.com</strong>.</p>
+      <div class="sent-ok">
+        <span class="result-badge badge-good">● Application received</span>
+        <h2 class="r-title">That's it. We've got your application.</h2>
+        <p class="r-body">There's nothing else for you to send.</p>
+      </div>
+      <div class="sent-by-email">
+        <span class="result-badge badge-good">● Application ready</span>
+        <h2 class="r-title">One step left: send the email.</h2>
+        <p class="r-body">We've opened your email app with everything filled in. Just hit send. If nothing opened, copy the details below into an email to <strong>hello@thebutlr.com</strong>.</p>
+      </div>
       <div class="success-steps">
         <div class="s"><span class="n">1</span> We review it personally, usually within 2 business days.</div>
         <div class="s"><span class="n">2</span> A short call about your properties, the terms and the price.</div>
         <div class="s"><span class="n">3</span> We set up your first property with you.</div>
       </div>
-      <div class="actions"><a class="btn btn-solid" id="resendApplyLink" href="#" target="_blank" rel="noopener">Open email again <span aria-hidden="true">→</span></a></div>
-      <div class="copy-box">
+      <div class="actions sent-by-email"><a class="btn btn-solid" id="resendApplyLink" href="#" target="_blank" rel="noopener">Open email again <span aria-hidden="true">→</span></a></div>
+      <div class="copy-box sent-by-email">
         <div class="copy-row"><span class="lbl">Application text</span><button class="mini-btn" onclick="copyBox('applyCopyText', this)">Copy</button></div>
         <textarea id="applyCopyText" readonly></textarea>
       </div>
     </div>
 
     <div data-mstep="success-big">
-      <span class="result-badge badge-good">● Call request sent</span>
-      <h2 class="r-title">One step left: send the email.</h2>
-      <p class="r-body">We've opened your email app with everything filled in. Just hit send. If nothing opened, copy the details below into an email to <strong>hello@thebutlr.com</strong>.</p>
+      <div class="sent-ok">
+        <span class="result-badge badge-good">● Request received</span>
+        <h2 class="r-title">That's it. We've got your request.</h2>
+        <p class="r-body">There's nothing else for you to send.</p>
+      </div>
+      <div class="sent-by-email">
+        <span class="result-badge badge-good">● Call request sent</span>
+        <h2 class="r-title">One step left: send the email.</h2>
+        <p class="r-body">We've opened your email app with everything filled in. Just hit send. If nothing opened, copy the details below into an email to <strong>hello@thebutlr.com</strong>.</p>
+      </div>
       <div class="success-steps">
         <div class="s"><span class="n">1</span> We review it personally, usually within 1 business day.</div>
         <div class="s"><span class="n">2</span> A short call to plan a beta that fits your portfolio.</div>
       </div>
-      <div class="actions"><a class="btn btn-solid" id="resendBigLink" href="#" target="_blank" rel="noopener">Open email again <span aria-hidden="true">→</span></a></div>
-      <div class="copy-box">
+      <div class="actions sent-by-email"><a class="btn btn-solid" id="resendBigLink" href="#" target="_blank" rel="noopener">Open email again <span aria-hidden="true">→</span></a></div>
+      <div class="copy-box sent-by-email">
         <div class="copy-row"><span class="lbl">Message text</span><button class="mini-btn" onclick="copyBox('bigCopyText', this)">Copy</button></div>
         <textarea id="bigCopyText" readonly></textarea>
       </div>
     </div>
 
     <div data-mstep="success-waitlist">
-      <span class="result-badge badge-good">● Noted</span>
-      <h2 class="r-title">Got it, you're on the list.</h2>
-      <p class="r-body">We've opened your email app with a short note to us. Send it and we'll keep you posted; no spam, just the update you asked for.</p>
-      <div class="actions"><a class="btn btn-solid" id="resendWaitlistLink" href="#" target="_blank" rel="noopener">Open email again <span aria-hidden="true">→</span></a></div>
-      <div class="copy-box">
+      <div class="sent-ok">
+        <span class="result-badge badge-good">● Noted</span>
+        <h2 class="r-title">Got it, you're on the list.</h2>
+        <p class="r-body">There's nothing else for you to send. We'll email you when there's an update.</p>
+      </div>
+      <div class="sent-by-email">
+        <span class="result-badge badge-good">● Noted</span>
+        <h2 class="r-title">Got it, you're on the list.</h2>
+        <p class="r-body">We've opened your email app with a short note to us. Send it and we'll keep you posted; no spam, just the update you asked for.</p>
+      </div>
+      <div class="actions sent-by-email"><a class="btn btn-solid" id="resendWaitlistLink" href="#" target="_blank" rel="noopener">Open email again <span aria-hidden="true">→</span></a></div>
+      <div class="copy-box sent-by-email">
         <div class="copy-row"><span class="lbl">Message text</span><button class="mini-btn" onclick="copyBox('waitlistCopyText', this)">Copy</button></div>
         <textarea id="waitlistCopyText" readonly></textarea>
       </div>
@@ -1244,24 +1269,27 @@
   }
 
   // Server-side capture: POSTs to Netlify Forms (the "butlr-leads" form
-  // registered via the hidden static form above) so a lead is saved the
-  // instant they submit, regardless of whether their email client ever
-  // actually sends the mailto: message below. Fire-and-forget by design —
-  // it never blocks or changes the existing mailto/copy-box flow, so this
-  // degrades to exactly today's behaviour anywhere it isn't deployed on
-  // Netlify (this file previewed locally, or via another host).
-  function submitLead(flow, data){
-    try{
-      var payload = Object.assign({flow: flow, "form-name": "butlr-leads"}, data);
-      var body = Object.keys(payload).map(function(k){
-        return encodeURIComponent(k) + "=" + encodeURIComponent(payload[k] == null ? "" : payload[k]);
-      }).join("&");
-      fetch("/", {
-        method: "POST",
-        headers: {"Content-Type": "application/x-www-form-urlencoded"},
-        body: body
-      }).catch(function(){ /* no server-side form here (e.g. local preview) — mailto fallback below still covers the lead */ });
-    }catch(e){ /* never let lead logging break the actual submission flow */ }
+  // registered via the hidden static form above). When it saves, the visitor
+  // is told they're done. When it doesn't (offline, or not on Netlify), the
+  // success screen shows the email route instead, so no lead is lost.
+  function submitLead(flow, data, step, link, btn){
+    var label = btn.innerHTML;
+    btn.disabled = true; btn.textContent = "Sending...";
+    var payload = Object.assign({flow: flow, "form-name": "butlr-leads"}, data);
+    var body = Object.keys(payload).map(function(k){
+      return encodeURIComponent(k) + "=" + encodeURIComponent(payload[k] == null ? "" : payload[k]);
+    }).join("&");
+    function finish(saved){
+      btn.disabled = false; btn.innerHTML = label;
+      document.querySelector('[data-mstep="' + step + '"]').classList.toggle("email-needed", !saved);
+      goTo(step);
+      if(!saved) window.open(link, "_blank");
+    }
+    fetch("/", {
+      method: "POST",
+      headers: {"Content-Type": "application/x-www-form-urlencoded"},
+      body: body
+    }).then(function(r){ return r.ok; }, function(){ return false; }).then(finish);
   }
 
   function buildWaitlistForm(containerId, tag){
@@ -1284,9 +1312,7 @@
       var link = mailto(subject, body);
       document.getElementById("resendWaitlistLink").href = link;
       document.getElementById("waitlistCopyText").value = "To: " + RECIPIENT + "\nSubject: " + subject + "\n\n" + body;
-      submitLead("waitlist-" + tag, {name: nameInput.value.trim(), email: email, answers: buildAnswerBlock()});
-      goTo("success-waitlist");
-      window.open(link, "_blank");
+      submitLead("waitlist-" + tag, {name: nameInput.value.trim(), email: email, answers: buildAnswerBlock()}, "success-waitlist", link, this);
     });
   }
 
@@ -1323,9 +1349,7 @@
       name: values.name, email: values.email, business: values.business,
       phone: values.phone, city: values.city, notes: values.notes,
       answers: buildAnswerBlock()
-    });
-    goTo("success-apply");
-    window.open(link, "_blank");
+    }, "success-apply", link, applyForm.querySelector('[type="submit"]'));
   });
 
   var bigForm = document.getElementById("bigForm");
@@ -1356,9 +1380,7 @@
     submitLead("big-operator-call", {
       name: values.name, email: values.email, business: values.business,
       phone: values.phone, answers: buildAnswerBlock()
-    });
-    goTo("success-big");
-    window.open(link, "_blank");
+    }, "success-big", link, bigForm.querySelector('[type="submit"]'));
   });
 
   window.copyBox = function(id, btn){
