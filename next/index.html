@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Butlr | A personal concierge for each of your guests</title>
+<meta name="description" content="A personal concierge for each of your guests, by voice or text. It answers, offers your extras and flags the problems that need you.">
+<meta name="theme-color" content="#08301D">
+<link rel="preload" href="img/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/night.webp" media="(min-width:800px)">
+<link rel="preload" as="image" href="img/night-s.webp" media="(max-width:799px)">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'still' : 'moves'</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<header class="top" id="top">
+  <a href="/" aria-label="The Butlr, home"><span class="logo" aria-hidden="true"></span></a>
+  <a class="top-call" href="#call-back">Request a call back</a>
+</header>
+
+<main id="main">
+
+<!-- One night, unfolding as you scroll -->
+<section class="night" id="night" aria-label="One night with The Butlr">
+  <div class="stage">
+    <div class="photo photo-night" aria-hidden="true"></div>
+    <div class="photo photo-morning" aria-hidden="true"></div>
+
+    <div class="told">
+      <p class="clock" aria-hidden="true"><span id="clock">23:47</span></p>
+      <div class="lines">
+        <h1 class="line" data-from="0" data-to=".43">Your guest can’t work the heating.</h1>
+        <p class="line" data-from=".46" data-to=".6">You slept through it.</p>
+        <p class="line" data-from=".63" data-to=".89">The Loft wants to stay longer.</p>
+        <p class="line" data-from=".92" data-to="2">£15, and you’re still in bed.</p>
+      </div>
+      <div class="open" data-from="-1" data-to=".07">
+        <p>The Butlr gives each of your guests a personal concierge, by voice or text. You only hear about what needs you.</p>
+        <a class="btn" href="#call-back">Request a call back from our concierge</a>
+      </div>
+    </div>
+
+    <div class="scene" data-from=".1" data-to=".43">
+      <div class="said">
+        <p class="who">Flat 2, on a call</p>
+        <p class="guest" data-at=".12">It’s freezing in here and I can’t work this panel.</p>
+        <p class="reply" data-at=".19">It’s by the bathroom door. Press power, then the up arrow until it says 21.</p>
+        <p class="guest" data-at=".26">Oh, it’s on. Thank you.</p>
+      </div>
+      <div class="yours" data-at=".33">
+        <p class="who">Your phone</p>
+        <div class="app"><p class="app-h">Requests</p><p class="app-none">Nothing waiting</p></div>
+      </div>
+    </div>
+
+    <div class="scene" data-from=".63" data-to="2">
+      <div class="said">
+        <p class="who">The Loft, by text</p>
+        <p class="guest" data-at=".66">Any chance we can check out later?</p>
+        <p class="reply" data-at=".72">You can stay until 1pm for £15. Shall I ask the team?</p>
+        <p class="guest" data-at=".77">Yes please!</p>
+      </div>
+      <div class="yours" data-at=".82">
+        <p class="who">Your phone</p>
+        <div class="app">
+          <p class="app-h">The Loft</p>
+          <div class="ask"><b>Late checkout</b><b>£15</b><span>now</span></div>
+          <div class="app-btns" id="scroll-btns" aria-hidden="true"><i>Decline</i><i class="go">Approve</i></div>
+          <p class="done" id="scroll-done">Approved</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Try it -->
+<section class="try" id="try">
+  <div class="try-in">
+    <div class="ask-side">
+      <h2>Go on, be the guest.</h2>
+      <div class="picks" role="group" aria-label="Something a guest might say">
+        <button type="button" data-s="late" aria-pressed="true">Can I check out later?</button>
+        <button type="button" data-s="leak" aria-pressed="false">Water’s coming through the ceiling!</button>
+        <button type="button" data-s="remote" aria-pressed="false">The TV remote’s dead.</button>
+        <button type="button" data-s="park" aria-pressed="false"><span lang="es">¿Dónde puedo aparcar?</span></button>
+      </div>
+    </div>
+
+    <div class="phones">
+      <figure class="ph ph-guest">
+        <figcaption>What your guest sees</figcaption>
+        <div class="case"><div class="screen g">
+          <div class="g-top"><span class="hat" aria-hidden="true"></span><b>Your concierge</b></div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+        </div></div>
+      </figure>
+      <figure class="ph ph-host">
+        <figcaption>What you see</figcaption>
+        <div class="case"><div class="screen h">
+          <div class="h-top"><span class="logo" aria-hidden="true"></span></div>
+          <div class="host" id="host" aria-live="polite"></div>
+        </div></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Call back -->
+<section class="call" id="call-back">
+  <div class="call-in">
+    <div class="call-say">
+      <h2>Request a call back from our concierge.</h2>
+      <p id="call-how"></p>
+    </div>
+    <form id="call-form" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Business<input name="business" autocomplete="organization" required></label>
+      <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <label>A good time to ring<input name="when" placeholder="Tuesday after 4" required></label>
+      <label class="ok"><input type="checkbox" name="consent" required><span>Yes, I’d like The Butlr’s AI concierge to ring me on this number about The Butlr and offer me a demo. I understand it’s an automated call from an AI, not a person.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Request a call back</button>
+      <p class="fine"><span id="call-fine"></span> You can ask us to stop at any time at <a href="mailto:hello@thebutlr.com">hello@thebutlr.com</a>. <a href="/privacy.html">Privacy policy</a></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>The Butlr Concierge Ltd. Registered in England and Wales, 16620604.<br>4 Mornington Villas, Bradford BD8 7HB. ICO ZC071802.</p>
+  <nav aria-label="Legal"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/cookie-policy.html">Cookies</a><a href="/accessibility.html">Accessibility</a><a href="mailto:hello@thebutlr.com">hello@thebutlr.com</a></nav>
+</footer>
+<script src="site.js" defer></script>
+</body>
+</html>
