@@ -220,7 +220,8 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor; outline-off
 .hero h1 span{white-space:nowrap;}
 .hero .lead{font-size:clamp(17px,1.4vw,20px); margin-top:14px;}
 .hero .cta{margin-top:24px;} .soon{display:block; font-size:14px; margin-top:11px; min-height:22px;}
-.hero picture img{display:block; width:min(1120px,100%); height:auto; margin:22px auto 0;}
+.duo{position:relative; width:min(1080px,100%); margin:20px auto 0;} .duo .lap{display:block; width:91%; height:auto;}
+.duo .pho{position:absolute; left:79%; top:3.5%; width:auto; height:clamp(262px,calc(100svh - 385px),min(41vw,500px)); filter:drop-shadow(0 18px 30px rgba(0,0,0,.38));}
 
 .three{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:36px;}
 .shot{height:372px; border-radius:16px; background:var(--cream); overflow:hidden; display:flex; justify-content:center; align-items:flex-start; padding-top:32px;}
@@ -285,7 +286,7 @@ form .cta{width:100%; text-align:center; background:var(--ink); color:var(--crea
 @media (max-width:980px){ .bar nav{display:none;} .bar .cta{margin-left:auto;} .found,.data .in,.meet .in{grid-template-columns:1fr;} .three{gap:18px;} .shot{height:330px; padding-top:22px;} .shot .p{margin-top:max(-204px,-21vw);}  }
 @media (max-width:700px){
   .bar .w{height:64px;} .bar img{height:29px;} .bar .cta{padding:10px 14px; font-size:14px;}
-  .hero{padding:96px 0 44px; overflow:hidden;} .hero h1 span{display:block;} .hero h1{font-size:min(8.5vw,44px);} .hero .lead{padding:0 34px;} .hero picture img{width:calc(100% + 24px); max-width:none; margin:28px 0 0;}
+  .hero{padding:96px 0 44px; overflow:hidden;} .hero h1 span{display:block;} .hero h1{font-size:min(8.5vw,44px);} .hero .lead{padding:0 34px;} .duo{margin-top:28px;} .duo .lap{width:calc(100% + 24px); max-width:none;} .duo .pho{display:none;}
   .play{left:12px; bottom:12px; padding:11px 15px; font-size:14px;} .play svg{width:12px;}
   .three{grid-template-columns:1fr; gap:44px;} .shot{height:380px;} .shot .p{margin-top:-190px;}
   .sides .top{display:block;} .sides .top p{text-align:left; margin-top:12px;}
@@ -322,8 +323,11 @@ form .cta{width:100%; text-align:center; background:var(--ink); color:var(--crea
   <h1><span>Happier guests.</span> <span>More from every stay.</span></h1>
   <p class="lead">A concierge in every guest’s pocket, day and night.</p>
   <a class="cta" href="#meet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Meet your concierge</a>
-  <span class="soon">It’ll ring you in about a minute.</span>
-  <picture><source media="(max-width:700px)" srcset="/next/img/pair-m.webp" width="1060" height="943"><img src="/next/img/pair.webp" width="2853" height="1711" fetchpriority="high" alt="The operator’s dashboard on a laptop, with a guest’s phone showing the property’s own concierge beside it"></picture>
+  <span class="soon">A quick form, then it rings you.</span>
+  <div class="duo">
+    <picture><source media="(max-width:700px)" srcset="/next/img/pair-m.webp" width="1060" height="943"><img class="lap" src="/next/img/laptop.webp" width="2200" height="1492" fetchpriority="high" alt="The operator’s dashboard on a laptop, with a guest’s phone showing the property’s own concierge beside it"></picture>
+    <img class="pho" src="/next/img/phone.webp" width="579" height="1172" alt="">
+  </div>
   <p class="eg" style="margin-top:18px">Example data</p>
 </div></section>
 
