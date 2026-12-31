@@ -2,16 +2,6 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const moves = document.documentElement.classList.contains('moves');
 
-/* ---- Call back: change 'arranged' to 'instant' once the concierge can ring by itself ---- */
-const CALL_BACK = 'arranged';
-const PREVIEW = true; // true: the form sends nothing anywhere
-const HOW = {
-  arranged: 'Leave your number and a good time. We’ll ring you, explain what The Butlr does and book you a demo if you’d like one.',
-  instant: 'Leave your number and our concierge rings you straight away. It explains what The Butlr does and can book you a demo on the call.'
-};
-$('#call-how').textContent = HOW[CALL_BACK];
-if (CALL_BACK === 'instant') { $('[name=when]').placeholder = 'Now, or a better time'; $('#call-fine').textContent = 'The call is recorded.'; }
-
 /* ---- The night ---- */
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const night = $('#night'), top = $('#top'), clock = $('#clock'), told = $('.told');
@@ -115,18 +105,72 @@ if (moves && 'IntersectionObserver' in window) {
   io.observe($('.phones'));
 } else play('late');
 
-/* ---- Form ---- */
-const form = $('#call-form'), err = $('#err');
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const f = form.elements, bad = [];
-  for (const i of [f.name, f.business, f.phone, f.when].filter(Boolean)) {
-    const no = i.required && !i.value.trim() || i.name === 'phone' && i.value.replace(/\D/g, '').length < 10;
-    i.setAttribute('aria-invalid', !!no); if (no) bad.push(i);
+/* ---- Call back ---- */
+const PREVIEW = true; // true: made-up times, and the form sends nothing anywhere
+const API = 'https://api-proxy.thebutlr.com/api/website/call-back';
+const MAIL = '<a href="mailto:hello@thebutlr.com">hello@thebutlr.com</a>';
+const form = $('#call-form'), err = $('#err'), f = form.elements, send = $('button[type=submit]', form);
+const sample = () => ({ open_now: true, slots: [1, 2].flatMap(n => {
+  const d = new Date(Date.now() + n * 864e5), day = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  return ['10:00am', '11:30am', '2:00pm', '4:30pm'].map(label => ({ value: `${n} ${label}`, day, label }));
+}) });
+const call = async (url, opt = {}) => {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+  try {
+    const r = await fetch(url, { ...opt, signal: c.signal, credentials: 'omit' });
+    return { status: r.status, body: await r.json().catch(() => ({})) };
+  } finally { clearTimeout(t); }
+};
+const say = (text, mail) => { err.textContent = text; if (mail) err.insertAdjacentHTML('beforeend', ' ' + MAIL); };
+const showSlot = () => { $('#slot-box').hidden = f.when.value !== 'later'; };
+async function times() {
+  let t = PREVIEW ? sample() : null;
+  try { if (!t) { const r = await call(API + '/times'); if (r.status === 200) t = r.body; } } catch {}
+  const slots = t && t.slots || [], open = !!(t && t.open_now);
+  $('#call-how').textContent = (open ? 'Leave your number and our concierge rings you straight away, or at a time you pick.' : 'Leave your number and pick a time for our concierge to ring you.') + ' It explains what The Butlr does and can book you a demo on the call.';
+  if (!open && !slots.length) { $('#when').hidden = true; send.disabled = true; say('We can’t take call backs right now. Please email', true); return; }
+  f.slot.replaceChildren(new Option('Choose', ''));
+  let group;
+  for (const s of slots) {
+    if (!group || group.label !== s.day) { group = document.createElement('optgroup'); group.label = s.day; f.slot.append(group); }
+    group.append(new Option(s.label, s.value));
   }
-  err.textContent = bad.length ? 'Please fill in the marked boxes, with a full phone number.' : f.consent.checked ? '' : 'Please tick the box so we’re allowed to ring you.';
+  $('#now-pick').hidden = !open; $('#now-pick').nextElementSibling.hidden = !slots.length;
+  f.when.value = open ? 'now' : 'later';
+  $('#when').hidden = false; send.disabled = false; showSlot();
+}
+times();
+$('#when').addEventListener('change', showSlot);
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (send.disabled) return;
+  const later = f.when.value === 'later', bad = [];
+  for (const i of [f.name, f.business, f.phone, f.slot]) {
+    const no = i === f.slot ? later && !i.value : !i.value.trim() || i === f.phone && i.value.replace(/\D/g, '').length < 10;
+    i.setAttribute('aria-invalid', no); if (no) bad.push(i);
+  }
+  say(bad.length ? 'Please fill in the marked boxes, with a full phone number.' : f.consent.checked ? '' : 'Please tick the box so we’re allowed to ring you.');
   if (err.textContent) { (bad[0] || f.consent).focus(); return; }
-  if (PREVIEW) form.innerHTML = '<p class="sent" tabindex="-1">This is a preview, so nothing was sent.</p>';
-  $('.sent').focus();
+  const done = text => { form.innerHTML = '<p class="sent" tabindex="-1"></p>'; $('.sent').textContent = text; $('.sent').focus(); };
+  if (PREVIEW) return done('This is a preview, so nothing was sent.');
+  const data = {
+    name: f.name.value.trim(), business: f.business.value.trim(), phone: f.phone.value.trim(),
+    when: later ? 'later' : 'now', ...(later && { slot: f.slot.value }),
+    consent: true, consent_text: $('#consent-text').textContent.trim(), website: f.website.value
+  };
+  const words = send.textContent; send.disabled = true; send.textContent = 'Sending';
+  let r;
+  try { r = await call(API, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }); } catch {}
+  // Only a 201 means a call is coming
+  if (r && r.status === 201) return done(r.body.when === 'now' ? `Thanks. Our concierge will ring ${data.phone} shortly.` : `Thanks. We’ll ring you ${r.body.label}.`);
+  send.disabled = false; send.textContent = words;
+  if (!r) return say('We couldn’t confirm that went through. Please email', true);
+  if (r.status === 429) return say('That’s too many requests for now. Please try later, or email', true);
+  const errors = r.status === 422 && r.body.errors || {}, names = Object.keys(errors);
+  if (!names.length) return say('That didn’t go through. Please email', true);
+  if (errors.slot || errors.when) await times();
+  say([errors[names[0]]].flat()[0]);
+  for (const n of names) if (f[n] && f[n].setAttribute) f[n].setAttribute('aria-invalid', true);
+  const first = names.map(n => f[n]).find(i => i && i.focus); if (first) first.focus();
 });
 })();

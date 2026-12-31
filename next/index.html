@@ -119,11 +119,17 @@
       <label>Your name<input name="name" autocomplete="name" required></label>
       <label>Business<input name="business" autocomplete="organization" required></label>
       <label>Phone number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
-      <label>A good time to ring<input name="when" placeholder="Tuesday after 4" required></label>
-      <label class="ok"><input type="checkbox" name="consent" required><span>Yes, I’d like The Butlr’s AI concierge to ring me on this number about The Butlr and offer me a demo. I understand it’s an automated call from an AI, not a person.</span></label>
+      <fieldset id="when" hidden>
+        <legend>When should we ring?</legend>
+        <label class="pick" id="now-pick"><input type="radio" name="when" value="now"><span>Ring me now</span></label>
+        <label class="pick"><input type="radio" name="when" value="later"><span>Pick a time</span></label>
+        <label id="slot-box" hidden>Day and time<select name="slot"></select></label>
+      </fieldset>
+      <p class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <label class="ok"><input type="checkbox" name="consent" required><span id="consent-text">Yes, I’d like The Butlr’s AI concierge to ring me on this number about The Butlr and offer me a demo. I understand it’s an automated call from an AI, not a person.</span></label>
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit">Request a call back</button>
-      <p class="fine"><span id="call-fine"></span> You can ask us to stop at any time at <a href="mailto:hello@thebutlr.com">hello@thebutlr.com</a>. <a href="/privacy.html">Privacy policy</a></p>
+      <p class="fine">The call is recorded. You can ask us to stop at any time at <a href="mailto:hello@thebutlr.com">hello@thebutlr.com</a>. <a href="/privacy.html">Privacy policy</a></p>
     </form>
   </div>
 </section>
