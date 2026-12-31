@@ -27,15 +27,16 @@ function frame() {
     const m = Math.floor(23 * 60 + 47 + mins(p)) % 1440;
     clock.textContent = String(m / 60 | 0).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
     const dawn = clamp((p - .47) / .13);
-    // morning comes in from the right, like a curtain opening
+    // morning opens like a curtain from the right; on a phone it rises from the bottom, so the words stay readable
+    const small = innerWidth < 800, flip = small ? .66 : .76;
     const edge = 104 - dawn * 126;
     pm.style.opacity = dawn ? 1 : 0;
-    pm.style.webkitMaskImage = pm.style.maskImage = dawn < 1 ? `linear-gradient(98deg, transparent ${edge}%, #000 ${edge + 20}%)` : 'none';
+    pm.style.webkitMaskImage = pm.style.maskImage = dawn < 1 ? `linear-gradient(${small ? 180 : 98}deg, transparent ${edge}%, #000 ${edge + 20}%)` : 'none';
     pn.style.transform = `scale(${1 + p * .16})`;
     pm.style.transform = `scale(${1.12 - p * .1})`;
-    told.style.setProperty('--c', dawn > .76 ? 'var(--green)' : 'var(--cream)');
+    told.style.setProperty('--c', dawn > flip ? 'var(--green)' : 'var(--cream)');
     top.classList.toggle('dark', dawn > .8);
-    top.classList.toggle('dark-r', dawn > .14);
+    top.classList.toggle('dark-r', dawn > (small ? .8 : .14));
     night.classList.toggle('agreed', p > .905);
     for (const { el, a, b, kids } of spans) {
       const o = Math.min(a <= 0 ? 1 : clamp((p - a) / .025), clamp((b - p) / .025));
