@@ -1,0 +1,1 @@
+import{w as s,a as o,u as n,r as c}from"./chunk-C37GKA54-CcsGT7It.js";import{A as r}from"./paths-BnhInaVY.js";const h=s(function(){const e=o(),[t]=n();return c.useEffect(()=>{const a=t.get("hotel");e(a?`${r.VERIFICATION}?hotel=${a}`:r.VERIFICATION,{replace:!0})},[e,t]),null});export{h as default};

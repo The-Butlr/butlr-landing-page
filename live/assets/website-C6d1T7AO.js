@@ -1,0 +1,1 @@
+const o={NAME:"The Butlr",LOGO:"/live/the-butlr-logo.png",FAV_ICON:"/live/icon-192x192.png",TAB_ICON:"/live/favicon.ico",TAB_ICON_SVG:"/live/favicon.svg",APPLE_TOUCH_ICON:"/live/apple-touch-icon.png",THEME_COLOR:"#08301d"};export{o as C};

@@ -1,0 +1,1 @@
+const n="Ava";function t(r){var s;return((s=r==null?void 0:r.assistant_name)==null?void 0:s.trim())||"Ava"}function a(r){const s=r.trim();return s?s.length>30?"Use 30 characters or fewer.":new RegExp("^\\p{L}[\\p{L}\\p{M} '’-]*$","u").test(s)?null:"Use letters, spaces, hyphens and apostrophes only.":null}export{n as D,t as a,a as b};

@@ -1,0 +1,1 @@
+import{A as s}from"./paths-BnhInaVY.js";const E=[s.DASHBOARD,s.HOME,s.LOGIN,s.ACCESS,s.LOGIN_WITH_EMAIL,s.VERIFICATION,s.GUESTS,s.CONTACT,s.EMERGENCY,s.CHAT,s.VOICE,s.USER_CHECK_IN,"/app/service-requests"];function C(t){return E.some(A=>t===A||t.startsWith(`${A}/`)||t.startsWith(`${A}?`))}export{C as i};

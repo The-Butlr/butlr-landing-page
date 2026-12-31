@@ -1,0 +1,1 @@
+import{a as e}from"./hooks-B-D2FDE8.js";import{a as o}from"./assistant-name-D073Vp3j.js";function m(){const s=e(a=>{var t;return(t=a.appAuth.appUser)==null?void 0:t.hotel});return o(s)}export{m as u};

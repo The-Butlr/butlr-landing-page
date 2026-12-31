@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en" data-guest-brand="" style="--brand-font:&quot;Inter&quot;"><head><meta name="robots" content="noindex"><title>The Butlr sample stay</title><script src="/live/live.js"></script><script src="/live/shim.js"></script><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="modulepreload" href="/live/assets/manifest-4f4f4767.js"/><link rel="modulepreload" href="/live/assets/entry.client-iGi--kgo.js"/><link rel="modulepreload" href="/live/assets/jsx-runtime-D_zvdyIk.js"/><link rel="modulepreload" href="/live/assets/chunk-C37GKA54-CcsGT7It.js"/><link rel="modulepreload" href="/live/assets/index-DgI3Sr3C.js"/><link rel="modulepreload" href="/live/assets/root-GYGpktRp.js"/><link rel="modulepreload" href="/live/assets/hooks-B-D2FDE8.js"/><link rel="modulepreload" href="/live/assets/appAuthSlice-CjM-YpAW.js"/><link rel="modulepreload" href="/live/assets/hotelSlice-C6EA30U3.js"/><link rel="modulepreload" href="/live/assets/react-redux-DZ1xI-3h.js"/><link rel="modulepreload" href="/live/assets/index-4nJWIZwu.js"/><link rel="modulepreload" href="/live/assets/index-DChL4PMb.js"/><link rel="modulepreload" href="/live/assets/tokens-BG1oKk1d.js"/><link rel="modulepreload" href="/live/assets/website-C6d1T7AO.js"/><link rel="modulepreload" href="/live/assets/guest-brand-routes-Eti6gCo8.js"/><link rel="modulepreload" href="/live/assets/home-screen-boot-Cy4WrTHr.js"/><link rel="modulepreload" href="/live/assets/use-operator-home-screen-BwsGolus.js"/><link rel="modulepreload" href="/live/assets/useFcmToken-F0d3qj3H.js"/><link rel="modulepreload" href="/live/assets/firebase-BhhPloM2.js"/><link rel="modulepreload" href="/live/assets/paths-BnhInaVY.js"/><link rel="modulepreload" href="/live/assets/redux-toolkit.modern-DZgXDZ2t.js"/><link rel="modulepreload" href="/live/assets/index-T70AYnHr.js"/><link rel="modulepreload" href="/live/assets/axiosAppInstance-BJlkWwaD.js"/><link rel="modulepreload" href="/live/assets/axiosCmsInstance-D3qyZyyi.js"/><link rel="modulepreload" href="/live/assets/lodash-CK0XCoj2.js"/><link rel="modulepreload" href="/live/assets/view-as-DMmHw78C.js"/><link rel="modulepreload" href="/live/assets/requestSlice-D2erlyVm.js"/><link rel="modulepreload" href="/live/assets/rtk-query-react.modern-wmW9cIjz.js"/><link rel="modulepreload" href="/live/assets/hotelApi-BVTcyT2g.js"/><link rel="modulepreload" href="/live/assets/chatApi-Ckdo_s6c.js"/><link rel="modulepreload" href="/live/assets/productCategoryApi-DQJTRvbo.js"/><link rel="modulepreload" href="/live/assets/faqApi-DE-K_6dO.js"/><link rel="modulepreload" href="/live/assets/clickLogsApi-bKVvLhB0.js"/><link rel="modulepreload" href="/live/assets/partnerItemsAdminApi-cYtWI9GG.js"/><link rel="modulepreload" href="/live/assets/partner-items-zL0CWGSX.js"/><link rel="modulepreload" href="/live/assets/propertyContactApi-kM1iwY6U.js"/><link rel="modulepreload" href="/live/assets/notificationPreferencesApi-CxVyCxgQ.js"/><link rel="modulepreload" href="/live/assets/dashboardApi-CkQ0DW4N.js"/><link rel="modulepreload" href="/live/assets/rootConsoleApi-DE6ZWUgK.js"/><link rel="modulepreload" href="/live/assets/partnerApi-CWcAyS3e.js"/><link rel="modulepreload" href="/live/assets/globalGuestContextApi-BOOMX9VG.js"/><link rel="modulepreload" href="/live/assets/guestUsersApi-BBIhR33Q.js"/><link rel="modulepreload" href="/live/assets/feedbackLogApi-C06bGBK5.js"/><link rel="modulepreload" href="/live/assets/roomApi-C_gaS_Ap.js"/><link rel="modulepreload" href="/live/assets/roomFaqApi-DisHWf1p.js"/><link rel="modulepreload" href="/live/assets/stayInfoApi-CwbVgmyV.js"/><link rel="modulepreload" href="/live/assets/index.esm-QeIN5eIn.js"/><title>The Butlr</title><meta name="description" content="The Butlr"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/><meta name="theme-color" content="#08301d"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="icon" href="/favicon.ico" sizes="any"/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><meta name="apple-mobile-web-app-title" content="The Butlr"/><script>(function(){try{
+if(/^\/crm(\/|$)/.test(location.pathname)){window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__butlrInstall=e});return}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__butlrInstall=e});
+var q=location.search.match(/[?&]hotel=([^&]+)/);
+var id=q?decodeURIComponent(q[1]):null;
+if(!id){try{id=localStorage.getItem('selected_hotel_id')}catch(e){}}
+var icon=null;if(id){try{icon=localStorage.getItem('butlr_home_icon:'+id)}catch(e){}}
+var manifest='/manifest.webmanifest'+(id?'?hotel='+encodeURIComponent(id):'');
+if(id&&/^\/access\/?$/.test(location.pathname)&&(/iphone|ipad|ipod/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1))){
+var m=location.search.match(/[?&]k=([A-Za-z0-9]+)/);var k=m?m[1]:null;
+if(!k){try{k=sessionStorage.getItem('home_gate_link:'+id)}catch(e){}}
+if(k)manifest+='&k='+encodeURIComponent(k)}
+if(!document.querySelector('link[rel="manifest"]')){
+var tag=document.createElement('link');tag.setAttribute('rel','manifest');tag.setAttribute('crossorigin','use-credentials');tag.setAttribute('href',manifest);
+document.head.appendChild(tag);window.__butlrManifest=manifest}
+if(!id)return;
+var fix=function(el){
+var rel=el.getAttribute('rel');
+if(rel==='manifest'){el.setAttribute('href',manifest);el.setAttribute('crossorigin','use-credentials');return true}
+if(rel==='apple-touch-icon'){if(icon){el.setAttribute('href',icon)}else{el.parentNode&&el.parentNode.removeChild(el)}return true}
+return false};
+var done={};
+var sweep=function(root){
+var found=root.querySelectorAll?root.querySelectorAll('link[rel="apple-touch-icon"],link[rel="manifest"]'):[];
+for(var i=0;i<found.length;i++){done[found[i].getAttribute('rel')]=true;fix(found[i])}
+return done['manifest']&&done['apple-touch-icon']};
+if(sweep(document))return;
+var mo=new MutationObserver(function(recs){
+for(var i=0;i<recs.length;i++){var added=recs[i].addedNodes;
+for(var j=0;j<added.length;j++){var n=added[j];
+if(n.nodeType===1&&n.tagName==='LINK'){if(fix(n))done[n.getAttribute('rel')]=true}}}
+if(done['manifest']&&done['apple-touch-icon'])mo.disconnect()});
+mo.observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(function(){mo.disconnect()},10000);
+}catch(e){}})();</script></head><body><script>window.__reactRouterContext = {"basename":"/","future":{"unstable_middleware":false,"unstable_optimizeDeps":false,"unstable_splitRouteModules":false,"unstable_subResourceIntegrity":false,"unstable_viteEnvironmentApi":false},"routeDiscovery":{"mode":"initial"},"ssr":false,"isSpaMode":true};window.__reactRouterContext.stream = new ReadableStream({start(controller){window.__reactRouterContext.streamController = controller;}}).pipeThrough(new TextEncoderStream());</script><script type="module" async="">import "/live/assets/manifest-4f4f4767.js";
+import * as route0 from "/live/assets/root-GYGpktRp.js";
+  
+  window.__reactRouterRouteModules = {"root":route0};
+
+import("/live/assets/entry.client-iGi--kgo.js");</script><link rel="stylesheet" href="/live/assets/root-L_hiKN2Q.css"/><link rel="stylesheet" href="/live/inter.css"/><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section><!--$--><script>window.__reactRouterContext.streamController.enqueue("[{\"_1\":2,\"_3\":-5,\"_4\":-5},\"loaderData\",{},\"actionData\",\"errors\"]\n");</script><!--$--><script>window.__reactRouterContext.streamController.close();</script><!--/$--><!--/$--></body></html>
