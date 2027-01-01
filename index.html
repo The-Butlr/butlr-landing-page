@@ -1670,8 +1670,24 @@
     });
   }
 
+  // Without consent, stop Google Analytics on this page and delete its cookies.
+  // Cookies can only be deleted on the domain they were set on, so try each parent.
+  function clearAnalytics(){
+    window["ga-disable-G-1L8GRY9W8N"] = true;
+    var parts = location.hostname.split(".");
+    document.cookie.split(";").forEach(function(c){
+      var name = c.split("=")[0].trim();
+      if(name !== "_ga" && name.indexOf("_ga_") !== 0) return;
+      var gone = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+      document.cookie = gone;
+      for(var i = 0; i < parts.length; i++) document.cookie = gone + "; domain=." + parts.slice(i).join(".");
+    });
+  }
+
   function applyRecord(record){
-    if(record && record.analytics) activateCategory("analytics");
+    if(!record || !record.analytics) return clearAnalytics();
+    window["ga-disable-G-1L8GRY9W8N"] = false;
+    activateCategory("analytics");
   }
 
   function hideBanner(){ banner.hidden = true; }
@@ -1725,14 +1741,14 @@
     hideBanner();
   });
   document.getElementById("ccRejectBtn").addEventListener("click", function(){
-    save(false);
+    applyRecord(save(false));
     hideBanner();
   });
   document.getElementById("ccManageBtn").addEventListener("click", function(){
     openPrefs(!getSaved());
   });
   document.getElementById("ccRejectAllBtn").addEventListener("click", function(){
-    save(false);
+    applyRecord(save(false));
     closePrefs();
     hideBanner();
   });
@@ -1758,11 +1774,8 @@
   };
 
   var existing = getSaved();
-  if(existing){
-    applyRecord(existing);
-  } else {
-    showBanner();
-  }
+  applyRecord(existing);
+  if(!existing) showBanner();
 
   // Lets other pages (e.g. the Cookie Policy) link straight to
   // "#cookie-settings" and have this reopen preferences on arrival.
