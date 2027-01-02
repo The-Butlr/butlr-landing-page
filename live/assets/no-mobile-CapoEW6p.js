@@ -1,0 +1,1 @@
+function n(r,t="them"){return`No mobile: urgent alerts can't reach ${(r!=null?r:"").trim().split(/\s+/)[0]||t}`}function i(r){var e;return r.override.trim()?!1:r.nobody?!0:r.picked?((e=r.staffHasPhone)!=null?e:r.contactHasPhone)===!1:!1}export{n,i as r};

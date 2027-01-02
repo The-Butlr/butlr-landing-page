@@ -1,0 +1,1 @@
+import{u as e}from"./react-redux-DZ1xI-3h.js";import{u as n}from"./dashboard-summary-BUBoH0kK.js";function m(){const o=e(u=>{var r;return(r=u.auth.user)==null?void 0:r.hotel}),t=n(o?[o]:[]);return{plural:t,one:t==="Rooms"?"Room":"Unit"}}export{m as u};

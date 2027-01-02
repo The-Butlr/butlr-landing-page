@@ -1,0 +1,1 @@
+const f={primary:"#08301d",background:"#ffffff",bgAlt:"#f7f9f8",secondary:"#f1f4f2"},s="Inter",a=`'${s}', system-ui, -apple-system, sans-serif`,t="/live/inter.css";export{f as B,t as a,s as b,a as c};

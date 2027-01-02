@@ -1,0 +1,1 @@
+import{t}from"./index-DChL4PMb.js";const f=(s,e)=>{if(s!=null&&s.errors&&e){e(s.errors);const c=Object.keys(s.errors)[0],o=s.errors[c];t.error(o||"Please check the form for errors")}else t.error((s==null?void 0:s.message)||"An unexpected error occurred")};export{f as h};
